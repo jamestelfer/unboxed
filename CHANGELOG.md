@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.1](https://github.com/jamestelfer/unboxed/compare/v0.1.0...v0.1.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update actions/setup-go action to v7.1.0 ([#23](https://github.com/jamestelfer/unboxed/issues/23)) ([5c23a5e](https://github.com/jamestelfer/unboxed/commit/5c23a5e631a4c92d18570558110fb42468d0fe32))
+* **deps:** update dependency go to v1.27.5 ([#25](https://github.com/jamestelfer/unboxed/issues/25)) ([3fa4c2c](https://github.com/jamestelfer/unboxed/commit/3fa4c2c77f61aa053ce79b9df5938262b6667d8e))
+* **deps:** update dependency goreleaser to v2.20.3 ([#20](https://github.com/jamestelfer/unboxed/issues/20)) ([6dd28c0](https://github.com/jamestelfer/unboxed/commit/6dd28c050741f85f672160b33036c9f41ae853a7))
+* **deps:** update dependency goreleaser to v2.20.5 ([#27](https://github.com/jamestelfer/unboxed/issues/27)) ([75a0e00](https://github.com/jamestelfer/unboxed/commit/75a0e00629cfba985c86c930388efa41be867a79))
+* **deps:** update go dependencies ([#21](https://github.com/jamestelfer/unboxed/issues/21)) ([6859e1e](https://github.com/jamestelfer/unboxed/commit/6859e1e10aa50a6da1ff9962fb418a67875649f2))
+* **deps:** update jdx/mise-action action to v5 ([#24](https://github.com/jamestelfer/unboxed/issues/24)) ([b978519](https://github.com/jamestelfer/unboxed/commit/b9785193f3d760c3336f3f0e4a6cb99864119f8e))
+
 ## 0.1.0 (2026-11-20)
 
 
