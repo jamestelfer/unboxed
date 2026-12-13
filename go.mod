@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	github.com/andybalholm/cascadia v1.3.5
 	github.com/gkampitakis/go-snaps v0.5.26
-	github.com/modelcontextprotocol/go-sdk v1.9.0
+	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/stretchr/testify v1.12.1
 	github.com/urfave/cli/v3 v3.14.0
 	golang.org/x/net v0.63.0
@@ -14,7 +14,7 @@ require (
 require (
 	github.com/gkampitakis/ciinfo v0.3.5 // indirect
 	github.com/goccy/go-yaml v1.19.2 // indirect
-	github.com/google/jsonschema-go v0.4.3 // indirect
+	github.com/google/jsonschema-go v0.4.4 // indirect
 	github.com/kr/pretty v0.3.1 // indirect
 	github.com/kr/text v0.2.0 // indirect
 	github.com/maruel/natural v1.3.1 // indirect
