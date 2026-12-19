@@ -105,7 +105,10 @@ func newAPIError(path string, resp *http.Response) *APIError {
 }
 
 func (c *Client) send(ctx context.Context, path string, query url.Values, accept string) (*http.Response, error) {
-	u := c.baseURL.JoinPath(path)
+	u, err := c.endpointURL(path)
+	if err != nil {
+		return nil, fmt.Errorf("GET %s: %w", path, err)
+	}
 	u.RawQuery = query.Encode()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
 	if err != nil {
@@ -126,6 +129,27 @@ func (c *Client) send(ctx context.Context, path string, query url.Values, accept
 		return nil, newAPIError(path, resp)
 	}
 	return resp, nil
+}
+
+// endpointURL joins path onto baseURL segment-by-segment, rejecting traversal
+// segments and escaping each segment for url.URL.JoinPath.
+func (c *Client) endpointURL(path string) (*url.URL, error) {
+	u := c.baseURL.JoinPath()
+	if trimmed := strings.Trim(path, "/"); trimmed != "" {
+		for seg := range strings.SplitSeq(trimmed, "/") {
+			if seg == "" {
+				continue
+			}
+			if seg == "." || seg == ".." {
+				return nil, fmt.Errorf("invalid path segment %q", seg)
+			}
+			u = u.JoinPath(url.PathEscape(seg))
+		}
+	}
+	if strings.HasSuffix(path, "/") {
+		u = u.JoinPath("/")
+	}
+	return u, nil
 }
 
 // isLoginRedirect reports whether resp sends the client to the login page,
