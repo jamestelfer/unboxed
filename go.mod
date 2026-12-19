@@ -7,8 +7,8 @@ require (
 	github.com/gkampitakis/go-snaps v0.5.26
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/stretchr/testify v1.12.1
-	github.com/urfave/cli/v3 v3.14.0
-	golang.org/x/net v0.63.0
+	github.com/urfave/cli/v3 v3.15.2
+	golang.org/x/net v0.65.0
 )
 
 require (
@@ -17,7 +17,7 @@ require (
 	github.com/google/jsonschema-go v0.4.4 // indirect
 	github.com/kr/pretty v0.3.1 // indirect
 	github.com/kr/text v0.2.0 // indirect
-	github.com/maruel/natural v1.3.1 // indirect
+	github.com/maruel/natural v1.3.2 // indirect
 	github.com/rogpeppe/go-internal v1.16.0 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/segmentio/encoding v0.5.4 // indirect
