@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.2](https://github.com/jamestelfer/unboxed/compare/v0.1.1...v0.1.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update go dependencies ([#28](https://github.com/jamestelfer/unboxed/issues/28)) ([a7a459d](https://github.com/jamestelfer/unboxed/commit/a7a459dbb6aca7b8eda0943f8ef94247ec52597e))
+* **deps:** update go dependencies ([#31](https://github.com/jamestelfer/unboxed/issues/31)) ([8975a1e](https://github.com/jamestelfer/unboxed/commit/8975a1e9f571431596950b892d7cd303ccc616fb))
+* **deps:** update jdx/mise-action action to v5.6.0 ([#29](https://github.com/jamestelfer/unboxed/issues/29)) ([56120ee](https://github.com/jamestelfer/unboxed/commit/56120ee49031220fef33b20fdddde939b4bedfcc))
+* **deps:** update mise packages ([#32](https://github.com/jamestelfer/unboxed/issues/32)) ([3d5cade](https://github.com/jamestelfer/unboxed/commit/3d5cade22a0cf36ac109afe4c2177f213b139b8f))
+
 ## [0.1.1](https://github.com/jamestelfer/unboxed/compare/v0.1.0...v0.1.1) (2026-12-12)
 
 
