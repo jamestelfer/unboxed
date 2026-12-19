@@ -240,3 +240,35 @@ func TestTopicSlugMatchesSchoolbox(t *testing.T) {
 		assert.Equal(t, want, Topic{Name: name}.Slug(), "name %q", name)
 	}
 }
+
+func TestEndpointURL(t *testing.T) {
+	for name, tc := range map[string]struct {
+		base    string
+		path    string
+		want    string
+		wantErr bool
+	}{
+		"root":               {base: "https://school.example", path: "/", want: "https://school.example/"},
+		"root trailing base": {base: "https://school.example/", path: "/", want: "https://school.example/"},
+		"api path":           {base: "https://school.example", path: "/api/user/101", want: "https://school.example/api/user/101"},
+		"base subpath":       {base: "https://school.example/sub", path: "/api/user/101", want: "https://school.example/sub/api/user/101"},
+		"base subpath root":  {base: "https://school.example/sub", path: "/", want: "https://school.example/sub/"},
+		"trailing slash":     {base: "https://school.example", path: "/news/topics/", want: "https://school.example/news/topics/"},
+		"escapes segment":    {base: "https://school.example", path: "/news/a b?x=1", want: "https://school.example/news/a%20b%3Fx=1"},
+		"rejects dotdot":     {base: "https://school.example/sub", path: "/api/../other", wantErr: true},
+		"rejects dot":        {base: "https://school.example", path: "/api/./user", wantErr: true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			c, err := New(tc.base, "test-token")
+			require.NoError(t, err)
+
+			u, err := c.endpointURL(tc.path)
+			if tc.wantErr {
+				require.Error(t, err)
+				return
+			}
+			require.NoError(t, err)
+			assert.Equal(t, tc.want, u.String())
+		})
+	}
+}
